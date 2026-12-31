@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#160e20" />
+  <title>For My Sweetheart ❤️</title>
+  <style>
+    :root {
+      --rose: #f49ab0;
+      --gold: #f1d4a2;
+      --ivory: #fff5f0;
+      --muted: #d9c8d4;
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(241, 212, 162, 0.28);
+      --card-rose-border: rgba(244, 154, 176, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      color: var(--ivory);
+      font-family: Georgia, 'Times New Roman', serif;
+      background:
+        radial-gradient(ellipse at 18% 18%, #60334b 0, transparent 35%),
+        radial-gradient(ellipse at 82% 75%, #34345e 0, transparent 38%),
+        linear-gradient(145deg, #160e20, #24132b 58%, #160e20);
+    }
+
+    /* Fixed Twinkling Yellow Starfield */
+    #stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #ffe6a8;
+      border-radius: 50%;
+      box-shadow: 0 0 5px 1px #f7cf78;
+      animation: twinkle 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: .12;
+        transform: scale(.65);
+        box-shadow: 0 0 2px 0 #f7cf78;
+      }
+      55% {
+        opacity: .65;
+        transform: scale(1.25);
+        box-shadow: 0 0 8px 2px #f7cf78;
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.65);
+        box-shadow: 0 0 12px 3px #ffe4a0;
+      }
+    }
+
+    /* Two Ambient Blurred Glows */
+    .glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: .13;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .one {
+      background: #ef779b;
+      left: -130px;
+      bottom: -130px;
+    }
+
+    .two {
+      background: #b7a0ef;
+      right: -150px;
+      top: -150px;
+    }
+
+    /* Fixed Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 25px 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .brand,
+    .topnote,
+    .eyebrow,
+    .bottom {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .topnote {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #cbb7c6;
+    }
+
+    /* Four Gold Corner Brackets */
+    .corner {
+      position: fixed;
+      width: 105px;
+      height: 105px;
+      opacity: .35;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .corner:before,
+    .corner:after {
+      content: "";
+      position: absolute;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .corner:before {
+      width: 100%;
+      height: 1px;
+      top: 0;
+      left: 0;
+    }
+
+    .corner:after {
+      width: 1px;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    .tl { top: 85px; left: 7vw; }
+    .tr { top: 85px; right: 7vw; transform: rotate(90deg); }
+    .bl { bottom: 70px; left: 7vw; transform: rotate(-90deg); }
+    .br { bottom: 70px; right: 7vw; transform: rotate(180deg); }
+
+    /* Slides Viewport */
+    .slides-wrapper {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 24px 92px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(241, 212, 162, 0.32) transparent;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(241, 212, 162, 0.32);
+      border-radius: 99px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .slide.leaving {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+
+    .content {
+      max-width: 780px;
+      width: 100%;
+      margin: auto 0;
+    }
+
+    /* Slide 1 Exact Entrance Animation */
+    #slide-1.active .content {
+      animation: rise 1.2s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .eyebrow {
+      font-size: 17px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-shadow: 0 0 16px #f1d4a277;
+    }
+
+    .chapter-eyebrow {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-shadow: 0 0 14px #f1d4a255;
+    }
+
+    h1 {
+      font-weight: normal;
+      font-size: clamp(54px, 10vw, 112px);
+      line-height: .91;
+      letter-spacing: -3px;
+      margin: 30px 0 24px;
+      text-shadow: 0 8px 35px #0005;
+    }
+
+    h1 em,
+    h2 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    h2 {
+      font-weight: normal;
+      font-size: clamp(32px, 5.8vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -1px;
+      margin: 12px 0 10px;
+      text-shadow: 0 8px 30px #0005;
+    }
+
+    .section-subtitle {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: clamp(14.5px, 1.9vw, 17px);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .subtitle {
+      max-width: 530px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.8;
+    }
+
+    .heart {
+      font-size: 25px;
+      color: var(--rose);
+      margin: 28px 0 30px;
+      animation: beat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      50% { transform: scale(1.18); }
+    }
+
+    /* Buttons */
+    .start,
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 15px 25px;
+      border: 1px solid #e8a3b8;
+      border-radius: 40px;
+      color: #ffedf1;
+      background: #ffffff08;
+      text-decoration: none;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+
+    .start:hover,
+    .nav-btn:hover {
+      background: var(--rose);
+      color: #241329;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px #f49ab044;
+    }
+
+    .start span,
+    .nav-btn span {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-btn.secondary {
+      border-color: rgba(241, 212, 162, 0.38);
+      color: var(--gold);
+    }
+
+    .nav-btn.secondary:hover {
+      background: var(--gold);
+      color: #241329;
+      box-shadow: 0 10px 30px rgba(241, 212, 162, 0.25);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Bar & Subtle Dot Indicators */
+    .bottom-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .bottom {
+      color: #aa96a6;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      pointer-events: auto;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(241, 212, 162, 0.28);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot:hover {
+      background: rgba(244, 154, 176, 0.7);
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--rose);
+      box-shadow: 0 0 10px rgba(244, 154, 176, 0.65);
+    }
+
+    /* Slide 2: Scrollable Glassmorphic Letter Card */
+    .letter-card {
+      max-width: 690px;
+      max-height: 56svh;
+      overflow-y: auto;
+      margin: 0 auto;
+      padding: 32px 30px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(244, 154, 176, 0.03));
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: left;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(244, 154, 176, 0.38) transparent;
+    }
+
+    .letter-card::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter-card::-webkit-scrollbar-thumb {
+      background: rgba(244, 154, 176, 0.38);
+      border-radius: 99px;
+    }
+
+    .letter-card p {
+      margin: 0 0 16px;
+      color: var(--ivory);
+      font-size: clamp(14.5px, 1.85vw, 16.5px);
+      line-height: 1.86;
+      opacity: 0.94;
+    }
+
+    .letter-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-salutation {
+      color: var(--gold) !important;
+      font-style: italic;
+      font-size: clamp(19px, 2.3vw, 23px) !important;
+    }
+
+    .scroll-hint {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(241, 212, 162, 0.65);
+      margin-top: 10px;
+    }
+
+    /* Slide 3 & 4: Formatted List inside Glassmorphic Card */
+    .letter-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 16px;
+    }
+
+    .letter-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: var(--ivory);
+      font-size: clamp(14.5px, 1.8vw, 16px);
+      line-height: 1.82;
+      opacity: 0.94;
+    }
+
+    .letter-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .letter-list strong {
+      color: var(--rose);
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    /* Slide 3 & 4: Glassmorphic Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 720px;
+      margin: 18px auto 0;
+      text-align: left;
+    }
+
+    .glass-card {
+      padding: 22px 22px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-rose-border);
+    }
+
+    .promise-card {
+      border-color: var(--card-rose-border);
+    }
+
+    .promise-card:hover {
+      border-color: var(--gold);
+    }
+
+    .card-num {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .glass-card h3 {
+      margin: 0 0 8px;
+      font-weight: normal;
+      font-size: clamp(19px, 2.2vw, 22px);
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .glass-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+
+    /* Slide 5: Interactive Secret Notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 700px;
+      margin: 22px auto 0;
+    }
+
+    .note-trigger {
+      padding: 20px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-rose-border);
+      border-radius: 18px;
+      color: var(--ivory);
+      cursor: pointer;
+      transition: .25s ease;
+      font-family: Georgia, 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .note-trigger:hover,
+    .note-trigger.selected {
+      background: rgba(244, 154, 176, 0.14);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(244, 154, 176, 0.18);
+    }
+
+    .note-icon {
+      font-size: 22px;
+    }
+
+    .note-label {
+      font-style: italic;
+      font-size: 17px;
+      color: var(--gold);
+    }
+
+    .note-hint {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.78;
+    }
+
+    .note-panel {
+      max-width: 660px;
+      margin: 18px auto 0;
+      padding: 22px 24px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(241, 212, 162, 0.35);
+      border-radius: 18px;
+      text-align: center;
+      display: none;
+      animation: fadePanel 0.35s ease both;
+    }
+
+    .note-panel.show {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .note-panel h4 {
+      margin: 0 0 8px;
+      font-weight: normal;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--rose);
+    }
+
+    .note-panel p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--ivory);
+      opacity: 0.94;
+    }
+
+    .closing-toast {
+      max-width: 640px;
+      margin: 26px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(241, 212, 162, 0.22);
+    }
+
+    .closing-toast h3 {
+      margin: 0 0 8px;
+      font-weight: normal;
+      font-style: italic;
+      font-size: clamp(22px, 3vw, 28px);
+      color: var(--gold);
+    }
+
+    .closing-toast p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14.5px, 1.9vw, 16.5px);
+      line-height: 1.8;
+    }
+
+    /* Slide 5 Finale Opening Card & Confetti Canvas */
+    .finale-card {
+      max-width: 690px;
+      margin: 0 auto 18px;
+      padding: 26px 28px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(244, 154, 176, 0.04));
+      border: 1px solid var(--card-rose-border);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: left;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .finale-card h3 {
+      margin: 0 0 12px;
+      font-weight: normal;
+      font-style: italic;
+      font-size: clamp(21px, 2.5vw, 25px);
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .finale-card p {
+      margin: 0 0 14px;
+      color: var(--ivory);
+      font-size: clamp(14.2px, 1.8vw, 16px);
+      line-height: 1.84;
+      opacity: 0.94;
+    }
+
+    .finale-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .toast-btn {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border: 1px solid rgba(241, 212, 162, 0.55);
+      border-radius: 40px;
+      background: rgba(241, 212, 162, 0.08);
+      color: var(--gold);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .toast-btn:hover {
+      background: var(--gold);
+      color: #241329;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(241, 212, 162, 0.28);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 680px) {
+      header { padding: 20px 22px; }
+      .brand, .topnote { font-size: 8px; }
+      .eyebrow { font-size: 13px; letter-spacing: 3px; }
+      h1 { letter-spacing: -1.5px; }
+      .corner { width: 45px; height: 45px; }
+      .tl, .bl { left: 20px; }
+      .tr, .br { right: 20px; }
+      .tl, .tr { top: 75px; }
+      .bl, .br { bottom: 58px; }
+
+      .slide { padding: 84px 18px 94px; }
+      .letter-card { padding: 22px 18px; max-height: 52svh; }
+      .finale-card { padding: 20px 18px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+      .notes-grid { grid-template-columns: 1fr; gap: 10px; }
+      .note-trigger { flex-direction: row; justify-content: center; padding: 14px 16px; }
+      .note-hint { display: none; }
+      .nav-btn { padding: 13px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Twinkling Yellow Starfield -->
+  <div id="stars"></div>
+
+  <!-- Rose-Gold / Gold Confetti Overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Blurred Glows -->
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <!-- Fixed Header -->
+  <header>
+    <div class="brand">A little piece of my heart</div>
+    <div class="topnote">A new chapter · 2027</div>
+  </header>
+
+  <!-- Four Gold Corner Brackets -->
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- Multi-Slide Container -->
+  <div class="slides-wrapper">
+
+    <!-- ==================== SLIDE 1: WELCOME (EXACT ORIGINAL) ==================== -->
+    <section id="slide-1" class="slide active" aria-label="Welcome">
+      <div class="content">
+        <div class="eyebrow">Hey...you.... oyy...</div>
+        <h1>Yes you The Most<br><em>Beautiful and Amazing Person.</em></h1>
+        <p class="subtitle">I have Little Something For My Sweetheart.<br>Made With Love, Just For you</p>
+        <div class="heart">♥</div>
+        <a class="start" href="#slide-2" onclick="event.preventDefault(); goToSlide(2);">Begin your little surprise <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: REWIND 2026 ==================== -->
+    <section id="slide-2" class="slide" aria-label="Looking Back at 2026">
+      <div class="content">
+        <div class="chapter-eyebrow">Chapter One · Rewind 2026</div>
+        <h2>Looking Back <em>at 2026</em></h2>
+        <p class="section-subtitle">Every Moment With You</p>
+
+        <div class="letter-card">
+          <p class="letter-salutation">My sweetheart, my beautiful love,</p>
+          <p>
+            Before we step into 2027, I want to hit rewind for just a moment and sit with everything we lived through—because when I look back, the very best parts of this chapter all lead back to you.
+          </p>
+          <p>
+            Looking back, I can’t forget the end of 2025—you in Manila for your chef course at CCA, your trip to Baguio, and that strawberry farm in your red polka-dot shirt and light brown round hat. Those memories still make me smile. Yet both years seemed to end with a quiet storm that tested our patience and stirred up my own insecurities. Somewhere along the way, those end-of-year waves started feeling like an unplanned tradition—not to break us, I hope, but to show how much we still care enough to talk through the hard parts.
+          </p>
+          <p>
+            And then 2026 gave me a whole year of watching <em>you</em> be extraordinary. Back in April, when you first told me, “I’m opening a lab,” I never imagined that just eight months later I’d be hearing you say, “Babe, we’re approved.” Even though I wasn’t physically there, you made me feel like I was right beside you through every snap, every video, and every late-night message. I got to see your proudest smiles when something finally worked out, and I held space for you on the stressful days when you felt overwhelmed and didn’t know what the next step would be. Every single time, you still found a way. You kept going. That is what makes me so endlessly proud of you, baby.
+          </p>
+          <p>
+            And I can never forget how much I learned from <em>you</em> in 2026. You motivated me to start building my own business, and your approval honestly meant more to me than anyone else’s. When I first started my lighting business, I walked you through every step—and your wisdom and experience guided me through so much. I still smile thinking about our nightly calls while I was still at the office, with you gently falling asleep on the line just to stay close to me.
+          </p>
+          <p>
+            And then came the cafe idea: at first you said no, until I pleaded, “Babe, please let me do it,” and you finally gave in and agreed. I know that once I started working on the cafe, you began to feel like I wasn’t giving you enough time or enough attention—and I can understand why it felt that way. But babe, that’s not true, <em>na</em>. Even on my busiest days, when my hands were full building everything, my heart never stepped away from you for a second. You were still the first person I wanted to share my wins with, the one whose voice I missed the most, and the reason I wanted to build a better future in the first place. Nothing I build could ever take your place in my life.
+          </p>
+          <p>
+            Out of everything from this year, the memory that still stays closest to my heart is that little butterfly. 🦋 When it flew into your lab and you told me, “That’s Mom,” I believed you with my whole heart. Knowing she visited the place you worked so hard to build—watching over her girl before its very first official day—is the most beautiful reminder that you are never truly alone.
+          </p>
+          <p>
+            As 2026 comes to a close, I want you to pause, look around at everything you built, and smile. You did this, my sweet little lady. And getting to watch you shine, learn from you, love you across the distance, and share this chapter with you has been the greatest blessing of my year.
+          </p>
+        </div>
+
+        <div class="scroll-hint">Scroll gently to read the whole letter ↓</div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn secondary" onclick="goToSlide(1)"><span>←</span> Back</button>
+          <button type="button" class="nav-btn" onclick="goToSlide(3)">My Prayers for You <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: MY PRAYERS FOR YOU ==================== -->
+    <section id="slide-3" class="slide" aria-label="My Prayers for You in 2027">
+      <div class="content">
+        <div class="chapter-eyebrow">Chapter Two · Blessings &amp; Grace</div>
+        <h2>My Prayers for You <em>in 2027</em></h2>
+        <p class="section-subtitle">Everything my heart asks God to pour into your new year</p>
+
+        <div class="letter-card">
+          <p class="letter-salutation">My sweetheart,</p>
+          <p>
+            As we step into 2027, these are the quiet prayers I’m carrying in my heart for you:
+          </p>
+          <ul class="letter-list">
+            <li>
+              <strong>For Your Lab &amp; Dreams:</strong> I pray that your lab flourishes beyond everything you imagined back in April. May its doors always be filled with growth, blessings, loyal clients, and moments that remind you how capable and brilliant you are.
+            </li>
+            <li>
+              <strong>For Your Peace &amp; Strength:</strong> On the days when work feels heavy or overwhelming, I pray your mind stays calm and your heart stays light. May you always remember to rest, breathe, and be proud of how far you’ve come—just like you did every time you found a way through 2026.
+            </li>
+            <li>
+              <strong>For Your Mom’s Comforting Presence:</strong> I pray you never feel alone in any room you walk into. May you keep feeling your mom’s love watching over you in every quiet sign, every blessing, and every little butterfly that crosses your path.
+            </li>
+            <li>
+              <strong>For Your Happiness &amp; Health:</strong> I pray 2027 brings you genuine laughter, good health, safe days, and people who genuinely appreciate the kind, strong, and beautiful heart you carry.
+            </li>
+            <li>
+              <strong>For Us:</strong> I pray for patience, clarity, and grace between Pakistan and the Philippines—that our communication stays honest, our hearts stay gentle with each other, and that 2027 brings us even closer than before.
+            </li>
+          </ul>
+        </div>
+
+        <div class="scroll-hint">Scroll gently if needed ↓</div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn secondary" onclick="goToSlide(2)"><span>←</span> Back</button>
+          <button type="button" class="nav-btn" onclick="goToSlide(4)">My Promises <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MY PROMISES FOR 2027 ==================== -->
+    <section id="slide-4" class="slide" aria-label="My Promises to You in 2027">
+      <div class="content">
+        <div class="chapter-eyebrow">Chapter Three · Always &amp; Forever</div>
+        <h2>My Promises to You <em>in 2027</em></h2>
+        <p class="section-subtitle">A promise from the very bottom of my heart</p>
+
+        <div class="letter-card">
+          <p class="letter-salutation">My love,</p>
+          <p>
+            I know lately you’ve started to feel like I’ve changed—and if I ever made you feel that way, even for a second, I’m truly sorry. I never meant to. The truth is, I haven’t changed at all. I’m still the exact same guy who waits for your messages, waits for your calls, and waits for you to update me on where you are and every little detail of your day. I’m still the one who smiles and misses hearing your soft snoring when you fall asleep on the phone. And if you ever feel like I’ve drifted even slightly, I promise I’ll always find my way right back to being the man you fell for.
+          </p>
+          <p>Here is what I promise you going into 2027:</p>
+          <ul class="letter-list">
+            <li>
+              <strong>I will always be here:</strong> Whenever you message, I’ll reply. Whenever you call, I’ll be right here ready to listen to all your stories—big or small.
+            </li>
+            <li>
+              <strong>I will be your safe place:</strong> A place where you can be completely yourself without fear. You can leave me on seen and I won’t hold anger. You can show attitude and I’ll meet you with grace. Even if we argue or you’re upset, I’ll stay gentle, pursue you, and say sorry as many times as it takes until we’re okay again.
+            </li>
+            <li>
+              <strong>I will love you with honesty and understanding:</strong> You know I’m an anxious lover, baby—so I’m sorry if sometimes I love you <em>too</em> loudly or seem a little too obsessed. It’s never to pressure or suffocate you; it’s just me trying to give you the kind of unconditional, steady love I never really received myself. Sometimes I struggle to find the balance, because I don’t want to repeat past mistakes and I just want to pour everything genuine in my heart into you.
+            </li>
+          </ul>
+          <p>
+            I know I may not be perfect, my love, but my heart is 100% yours. I just want you to feel cherished, understood, and deeply valued—no matter what.
+          </p>
+        </div>
+
+        <div class="scroll-hint">Scroll gently to read the whole promise ↓</div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn secondary" onclick="goToSlide(3)"><span>←</span> Back</button>
+          <button type="button" class="nav-btn" onclick="goToSlide(5)">Final Surprise <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: THE FINAL SURPRISE ==================== -->
+    <section id="slide-5" class="slide" aria-label="The Final Surprise">
+      <div class="content">
+        <div class="chapter-eyebrow">Chapter Four · The Grand Finale</div>
+        <h2>Open Whenever <em>You Need Me</em></h2>
+        <p class="section-subtitle">Before we toast to 2027, there is one more thing my heart needs to tell you</p>
+
+        <div class="finale-card">
+          <h3>My Favorite Thing in the World</h3>
+          <p>
+            Honestly, babe, I don’t think you even realize what you do to me. Your smile genuinely makes me go crazy—it’s like the second you laugh or grin, the whole room gets lighter, my chest feels warmer, and every stressful thought in my head just goes quiet. You have this effortless beauty that isn’t just about how breathtakingly pretty you are, even though you are easily the most gorgeous woman I’ve ever laid eyes on.
+          </p>
+          <p>
+            It’s in the little, unguarded things—the cutest expressions you make when you’re excitedly talking about something you love, the way your eyes soften when you’re sleepy, the little pause right before you laugh, and how completely real and unfiltered you are with me. Even on the days when you think you look messy or tired, I’m just sitting there on the other side of the screen thinking how impossibly lucky I am that I get to look at you.
+          </p>
+          <p>
+            And the truth is, it isn’t just that you’re pretty on the outside—it’s that your heart, your strength, your kindness, and your warmth shine straight through your face. You carry a glow that you can’t fake, and it pulls me in deeper every single day. Watching you just be yourself—laughing, rambling, dreaming, simply existing—is my favorite view in the entire world. Somehow, no matter how many times I see you, I still catch myself falling for you all over again.
+          </p>
+        </div>
+
+        <div class="notes-grid">
+          <button type="button" class="note-trigger" id="btn-reminder" onclick="showSecretNote('reminder')">
+            <span class="note-icon">💌</span>
+            <span class="note-label">A Little Reminder</span>
+            <span class="note-hint">Tap to open</span>
+          </button>
+          <button type="button" class="note-trigger" id="btn-excited" onclick="showSecretNote('excited')">
+            <span class="note-icon">✨</span>
+            <span class="note-label">What I'm Most Excited For</span>
+            <span class="note-hint">Tap to open</span>
+          </button>
+          <button type="button" class="note-trigger" id="btn-secret" onclick="showSecretNote('secret')">
+            <span class="note-icon">🤍</span>
+            <span class="note-label">One Secret I Don't Say Enough</span>
+            <span class="note-hint">Tap to open</span>
+          </button>
+        </div>
+
+        <div id="note-panel" class="note-panel" aria-live="polite">
+          <h4 id="note-title"></h4>
+          <p id="note-text"></p>
+        </div>
+
+        <div class="closing-toast">
+          <h3>Happy New Year 2027, my love. 🥂❤️</h3>
+          <p>
+            My biggest hope for 2027 is that it finally brings us closer—not just in our hearts, but for real. I pray this is the year I finally get to see you in person, hold your hand instead of just looking at a screen, hear your laugh right next to me, and feel your presence beside me in real life. No more distance, no more counting miles between Pakistan and the Philippines—just us, finally in the same place, making memories we can actually touch.
+          </p>
+          <p style="margin-top: 12px;">
+            Here’s to your lab, your peace, your dreams—and to <em>finally being together</em>. I love you endlessly.
+          </p>
+          <button type="button" class="toast-btn" onclick="launchConfetti()">Raise a Toast to 2027 <span>🥂</span></button>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn secondary" onclick="goToSlide(4)"><span>←</span> Back</button>
+          <button type="button" class="nav-btn" onclick="goToSlide(1)">Replay from the beginning <span>↺</span></button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Fixed Bottom Label & Dot Indicators -->
+  <div class="bottom-bar">
+    <div class="dots" id="dots" aria-label="Slide navigation"></div>
+    <div class="bottom" id="bottom-label">TAKE YOUR TIME · THIS IS FOR YOU</div>
+  </div>
+
+  <script>
+    // Generate 95 blinking yellow stars matching new_year_slide_1.html
+    const sky = document.getElementById('stars');
+    for (let i = 0; i < 95; i++) {
+      const s = document.createElement('i');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 100) + '%';
+      const size = 1.5 + Math.random() * 2.2;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      s.style.animationDuration = (1.8 + Math.random() * 3.5) + 's';
+      sky.appendChild(s);
+    }
+
+    // Multi-slide navigation
+    const totalSlides = 5;
+    let currentSlide = 1;
+    const dotsContainer = document.getElementById('dots');
+    const bottomLabel = document.getElementById('bottom-label');
+
+    const bottomTexts = {
+      1: 'TAKE YOUR TIME · THIS IS FOR YOU',
+      2: 'CHAPTER I · LOOKING BACK AT 2026',
+      3: 'CHAPTER II · MY PRAYERS FOR YOU',
+      4: 'CHAPTER III · MY PROMISES FOR 2027',
+      5: 'HAPPY NEW YEAR 2027 · MY SWEETHEART'
+    };
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (i === currentSlide ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${i}`);
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function goToSlide(target) {
+      if (target < 1 || target > totalSlides || target === currentSlide) return;
+
+      const currentEl = document.getElementById('slide-' + currentSlide);
+      const nextEl = document.getElementById('slide-' + target);
+
+      currentEl.classList.add('leaving');
+      currentEl.classList.remove('active');
+
+      setTimeout(() => {
+        currentEl.classList.remove('leaving');
+        nextEl.scrollTop = 0;
+        nextEl.classList.add('active');
+        currentSlide = target;
+        bottomLabel.textContent = bottomTexts[target];
+        renderDots();
+      }, 260);
+    }
+
+    // Secret Interactive Notes (Slide 5)
+    const secretNotes = {
+      reminder: {
+        title: 'A Little Reminder 💌',
+        text: 'No matter how busy my days get, or how many miles sit between Pakistan and the Philippines, you are still my favorite notification, my favorite voice, and the best part of every single day.'
+      },
+      excited: {
+        title: 'What I’m Most Excited For in 2027 ✨',
+        text: 'Watching your lab grow bigger than you ever dreamed, celebrating your wins like I’m sitting right next to you, and finally turning all those late-night calls into real memories side by side.'
+      },
+      secret: {
+        title: 'One Secret I Don’t Say Enough 🤍',
+        text: 'Thank you for choosing me—on the easy days, on the messy days, and through every quiet storm. Loving you has taught me how to be softer, stronger, and better. I’d still choose you in every lifetime.'
+      }
+    };
+
+    function showSecretNote(key) {
+      const panel = document.getElementById('note-panel');
+      const title = document.getElementById('note-title');
+      const text = document.getElementById('note-text');
+
+      document.querySelectorAll('.note-trigger').forEach(btn => btn.classList.remove('selected'));
+      document.getElementById('btn-' + key).classList.add('selected');
+
+      title.textContent = secretNotes[key].title;
+      text.textContent = secretNotes[key].text;
+      panel.classList.remove('show');
+      void panel.offsetWidth;
+      panel.classList.add('show');
+
+      if (key === 'secret') {
+        launchConfetti();
+      }
+    }
+
+    // Subtle Rose-Gold & Gold Confetti Burst
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti() {
+      const colors = ['#f49ab0', '#f1d4a2', '#ffe6a8', '#fff5f0', '#e8a3b8'];
+      const originX = confettiCanvas.width / 2;
+      const originY = confettiCanvas.height * 0.42;
+
+      for (let i = 0; i < 65; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
+        const speed = 3.5 + Math.random() * 6.5;
+        confettiParticles.push({
+          x: originX + (Math.random() - 0.5) * 90,
+          y: originY + (Math.random() - 0.5) * 20,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 9,
+          opacity: 1,
+          shape: Math.random() > 0.45 ? 'rect' : 'circle'
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.opacity > 0.02 && p.y < confettiCanvas.height + 30);
+
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.vx *= 0.99;
+        p.rotation += p.rotationSpeed;
+        p.opacity -= 0.0085;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.opacity);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+        } else {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.size * 0.38, 0, Math.PI * 2);
+          confettiCtx.fill();
+        }
+        confettiCtx.restore();
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    renderDots();
+  </script>
+</body>
+</html>
